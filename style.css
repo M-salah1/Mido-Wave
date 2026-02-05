@@ -1,0 +1,102 @@
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+}
+
+.center{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.login-box{
+  background:#111827;
+  padding:30px;
+  border-radius:15px;
+  width:300px;
+  text-align:center;
+}
+
+.hidden{
+  display:none;
+}
+
+.app-layout{
+  display:flex;
+  min-height:100vh;
+}
+
+/* القائمة الجانبية */
+.sidebar{
+  width:260px;
+  background:#111827;
+  padding:20px;
+}
+
+.logo{
+  color:#22c55e;
+}
+
+.nav-btn{
+  display:block;
+  width:100%;
+  background:none;
+  border:none;
+  color:white;
+  padding:10px;
+  margin:5px 0;
+  text-align:left;
+  cursor:pointer;
+}
+
+.nav-btn:hover, .active{
+  background:#064e3b;
+}
+
+/* المحتوى */
+.main{
+  flex:1;
+  padding:20px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* البطاقات */
+.card{
+  background:#111827;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+/* الشبكة */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:15px;
+}
+
+/* الجداول */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td{
+  padding:8px;
+  border-bottom:1px solid #1f2937;
+}
+
+/* شارة ADMIN */
+.badge{
+  background:#0ea5e9;
+  padding:5px 10px;
+  border-radius:20px;
+}

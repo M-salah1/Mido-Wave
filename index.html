@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mido Wave</title>
+
+<!-- ربط ملف CSS -->
+<link rel="stylesheet" href="style.css">
+
+<!-- مكتبة توليد PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<div id="login-screen" class="center">
+  <div class="login-box">
+    <h2>MIDO WAVE</h2>
+    <input id="adminUser" placeholder="Admin username">
+    <input id="adminPass" type="password" placeholder="Password">
+    <button onclick="login()">Connexion</button>
+  </div>
+</div>
+
+<!-- التطبيق الرئيسي (مخفي حتى تسجيل الدخول) -->
+<div id="app" class="hidden app-layout">
+
+  <!-- القائمة الجانبية -->
+  <aside class="sidebar">
+    <h1 class="logo">Mido Wave</h1>
+    <button onclick="showSection('dashboard', this)" class="nav-btn active">Dashboard</button>
+    <button onclick="showSection('persons', this)" class="nav-btn">Personnes</button>
+    <button onclick="showSection('workers', this)" class="nav-btn">Travailleurs</button>
+    <button onclick="showSection('services', this)" class="nav-btn">Services</button>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="main">
+    <header>
+      <h2 id="pageTitle">Dashboard</h2>
+      <span id="adminName" class="badge">ADMIN</span>
+    </header>
+
+    <!-- لوحة التحكم -->
+    <section id="dashboard" class="section">
+      <div class="grid">
+        <div class="card">
+          <p>Total Personnes</p>
+          <h1 id="statPersons">0</h1>
+        </div>
+        <div class="card">
+          <p>Total Travailleurs</p>
+          <h1 id="statWorkers">0</h1>
+        </div>
+        <div class="card">
+          <p>Réservations aujourd'hui</p>
+          <h1 id="statServices">0</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- إدارة الأشخاص -->
+    <section id="persons" class="section hidden">
+      <div class="card">
+        <h3>Ajouter une personne</h3>
+        <input id="pName" placeholder="Nom (FR)">
+        <input id="pCard" placeholder="Numéro carte">
+        <textarea id="pNote" placeholder="Notes"></textarea>
+        <button onclick="addPerson()">Ajouter</button>
+      </div>
+
+      <div class="card">
+        <h3>Liste des personnes</h3>
+        <table>
+          <thead>
+            <tr><th>Nom</th><th>Carte</th><th>Notes</th><th>Action</th></tr>
+          </thead>
+          <tbody id="personsList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- إدارة العمال -->
+    <section id="workers" class="section hidden">
+      <div class="card">
+        <h3>Ajouter un travailleur</h3>
+        <input id="wName" placeholder="Nom (login)">
+        <input id="wPass" placeholder="Mot de passe">
+        <select id="wRate">
+          <option value="">Note /10</option>
+          <option value="1">1/10</option>
+          <option value="2">2/10</option>
+          <option value="3">3/10</option>
+          <option value="4">4/10</option>
+          <option value="5">5/10</option>
+          <option value="6">6/10</option>
+          <option value="7">7/10</option>
+          <option value="8">8/10</option>
+          <option value="9">9/10</option>
+          <option value="10">10/10</option>
+        </select>
+        <textarea id="wFile" placeholder="Dossier / avertissements"></textarea>
+        <button onclick="addWorker()">Ajouter</button>
+      </div>
+
+      <div class="card">
+        <h3>Travailleurs</h3>
+        <table>
+          <thead>
+            <tr><th>Nom</th><th>Password</th><th>Note</th><th>Dossier</th><th>Action</th></tr>
+          </thead>
+          <tbody id="workersList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- إدارة الخدمات -->
+    <section id="services" class="section hidden">
+      <div class="card">
+        <h3>Nouvelle mission</h3>
+        <input id="sTitle" placeholder="Nom de la mission">
+        <select id="sType">
+          <option value="Bureau">Au bureau</option>
+          <option value="Terrain">Travail extérieur</option>
+        </select>
+        <textarea id="sPeople" placeholder="Personnes (séparées par , )"></textarea>
+        <button onclick="addService()">Réserver & PDF</button>
+      </div>
+
+      <div class="card">
+        <h3>Missions du jour</h3>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Mission</th><th>Type</th><th>Personnes</th><th>PDF</th></tr>
+          </thead>
+          <tbody id="servicesList"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ربط ملف JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
